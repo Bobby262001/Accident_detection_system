@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Flask/SQLAlchemy / DB
+instance/
+*.db
+*.sqlite3
+
+# Environments and Secrets
+.env
+.venv
+env/
+venv/
+ENV/
+
+# VS Code and IDEs
+.vscode/
+.idea/
+
+# Local run/upload data
+uploads/
+clips/
+accident_log.csv
+output_*.mp4
+*.mp4
+!collision_with_motorcycle_105.mp4

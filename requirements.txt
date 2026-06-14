@@ -1,0 +1,14 @@
+ultralytics
+opencv-python
+tensorflow==2.18.0
+keras==3.5.0
+numpy==1.26.0
+pandas
+deep-sort-realtime==1.3.2
+twilio
+python-dotenv
+setuptools==69.5.1
+flask
+flask-socketio
+flask-sqlalchemy
+flask-login

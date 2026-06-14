@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sessions - Admin</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1600px; margin: 0 auto; }
+        header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        h1 { color: #667eea; }
+        .nav-links a {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f5f5f5; font-weight: bold; color: #667eea; }
+        tr:hover { background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Detection Sessions</h1>
+            <div class="nav-links">
+                <a href="/admin">← Back to Dashboard</a>
+            </div>
+        </header>
+        <div class="card">
+            <h2>All Sessions</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Video Source</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Duration</th>
+                        <th>Frames</th>
+                        <th>Accidents</th>
+                        <th>Alerts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session in sessions %}
+                    <tr>
+                        <td>#{{ session.id }}</td>
+                        <td>{{ session.user.username }}</td>
+                        <td>{{ session.video_source }}</td>
+                        <td>{{ session.start_time.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        <td>{{ session.end_time.strftime('%Y-%m-%d %H:%M:%S') if session.end_time else 'Running' }}</td>
+                        <td>
+                            {% if session.end_time %}
+                                {{ ((session.end_time - session.start_time).total_seconds() / 60) | round(1) }} min
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{{ session.total_frames }}</td>
+                        <td>{{ session.accidents_detected }}</td>
+                        <td>{{ session.alerts_sent }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts - Admin</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1600px; margin: 0 auto; }
+        header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        h1 { color: #667eea; }
+        .nav-links a {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f5f5f5; font-weight: bold; color: #667eea; }
+        tr:hover { background: #f9f9f9; }
+        .badge {
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .badge-critical { background: #d32f2f; color: white; }
+        .badge-high { background: #f57c00; color: white; }
+        .badge-medium { background: #fbc02d; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚨 System Alerts</h1>
+            <div class="nav-links">
+                <a href="/admin">← Back to Dashboard</a>
+            </div>
+        </header>
+        <div class="card">
+            <h2>Recent Alerts (Last 100)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Session</th>
+                        <th>Accident Type</th>
+                        <th>Severity</th>
+                        <th>Object</th>
+                        <th>Track ID</th>
+                        <th>Frame</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for alert in alerts %}
+                    <tr>
+                        <td>#{{ alert.id }}</td>
+                        <td>#{{ alert.session_id }}</td>
+                        <td>{{ alert.accident_type.replace('_', ' ').title() }}</td>
+                        <td>
+                            <span class="badge badge-{{ alert.severity.lower() }}">{{ alert.severity }}</span>
+                        </td>
+                        <td>{{ alert.object_type }}</td>
+                        <td>{{ alert.track_id }}</td>
+                        <td>{{ alert.frame_number }}</td>
+                        <td>{{ alert.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

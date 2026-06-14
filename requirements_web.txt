@@ -1,0 +1,11 @@
+opencv-python
+numpy
+tensorflow
+ultralytics
+deep_sort_realtime
+twilio
+python-dotenv
+flask
+flask-socketio
+flask-sqlalchemy
+flask-login
