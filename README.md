@@ -1,6 +1,37 @@
-# AI-Powered Real-Time Accident Detection & Alert System
+# 🚨 AI-Powered Real-Time Accident Detection & Alert System
 
-An end-to-end intelligent traffic monitoring and accident detection system. This project utilizes state-of-the-art computer vision and deep learning techniques to detect traffic accidents, classify their severity, log incidents, and instantly dispatch SMS and email alerts with video clips to emergency contacts.
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![Framework](https://img.shields.io/badge/Framework-Flask-red.svg)](https://flask.palletsprojects.com/)
+[![Deep Learning](https://img.shields.io/badge/DL-TensorFlow%20%7C%20Keras-orange.svg)](https://tensorflow.org/)
+[![Computer Vision](https://img.shields.io/badge/CV-YOLOv8-green.svg)](https://ultralytics.com/)
+[![Tracker](https://img.shields.io/badge/Tracker-DeepSORT-lightgrey.svg)](https://github.com/nwojke/deep_sort)
+
+An end-to-end intelligent traffic monitoring and accident detection system. This project utilizes state-of-the-art computer vision and deep learning techniques to detect traffic accidents, classify their severity in real-time, log incidents, and instantly dispatch SMS and email alerts with video clips to emergency contacts.
+
+---
+
+## 📸 System Architecture & Workflow
+
+Here is how the accident detection pipeline processes frames and triggers alerts:
+
+```mermaid
+graph TD
+    A[Video Source: Live / File] --> B[YOLOv8 COCO Detector]
+    A --> C[YOLOv8 Accident Detector]
+    B --> D[DeepSORT Object Tracking]
+    C --> E{Accident Box Detected?}
+    E -- No --> F[Continue Tracking]
+    E -- Yes --> G[Extract 12-Frame Rolling Sequence]
+    G --> H[ConvLSTM Sequence Classifier]
+    H --> I[Determine Accident Type & Severity]
+    I --> J{Severity Critical/High?}
+    J -- No --> K[Log to DB & Dashboard]
+    J -- Yes --> L[Trigger Alerting Engine]
+    L --> M[Send Email with 3s Video Clip Attachment]
+    L --> N[Send SMS via Twilio]
+    L --> O[Emit SocketIO Real-Time Web Alert]
+    L --> P[Log Incident to SQLite DB]
+```
 
 ---
 
